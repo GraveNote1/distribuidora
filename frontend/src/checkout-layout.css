@@ -1,0 +1,37 @@
+.checkout-layout.checkout-redesigned{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,.68fr);align-items:start;gap:18px}
+.checkout-main{min-width:0}
+.checkout-address-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.checkout-address-grid label{display:flex;flex-direction:column;min-width:0;line-height:1.45}
+.checkout-address-grid .checkout-wide{grid-column:1/-1}
+.checkout-address-grid input{width:100%;min-width:0}
+.payment-choice{display:flex;align-items:center;width:100%;cursor:pointer;color:#354032;line-height:1.4}
+.payment-choice input{width:16px;height:16px;flex:0 0 16px;margin:0}
+.payment-choice-logo{flex:0 0 37px}
+.payment-choice>span:nth-of-type(2){display:flex;flex-direction:column;min-width:0}
+.payment-choice .payment-check{flex:0 0 auto;margin-left:auto}
+.checkout-summary-redesigned{align-self:start;min-width:0}
+.checkout-lines>div{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.checkout-lines>div>span{display:flex;flex:1;flex-direction:column;min-width:0}
+.checkout-lines>div>strong{flex:0 0 auto}
+.checkout-total{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mobile-menu.icon-button{display:none}
+
+@media(max-width:900px){
+  .header{gap:16px;padding-inline:24px}
+  .mobile-menu.icon-button{display:grid}
+  .main-nav{display:none;position:absolute;top:77px;left:0;right:0;background:#f7f7f2;padding:18px 24px 21px;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:16px;box-shadow:0 8px 16px #1f2b1a0d}
+  .main-nav.open{display:flex}
+  .checkout-intro h1{font-size:clamp(36px,4.6vw,45px)}
+  .checkout-steps{gap:7px}
+}
+@media(max-width:760px){
+  .checkout-layout.checkout-redesigned{grid-template-columns:minmax(0,1fr)}
+  .checkout-summary-redesigned{position:static}
+  .checkout-address-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .checkout-address-grid{grid-template-columns:minmax(0,1fr)}
+  .checkout-address-grid .checkout-wide{grid-column:auto}
+  .checkout-intro h1{font-size:38px}
+  .checkout-steps{width:100%;justify-content:space-between;white-space:normal;font-size:9px}
+}
