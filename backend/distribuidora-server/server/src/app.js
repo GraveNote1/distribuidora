@@ -9,7 +9,17 @@ import { errorHandler, notFound } from "./middlewares/errorHandler.js";
 export const app = express();
 
 app.use(helmet());
-app.use(cors({ origin: env.CLIENT_URL, credentials: true }));
+const allowedOrigins = new Set([
+  env.CLIENT_URL,
+  "https://distribuidora31.vercel.app",
+  "http://localhost:5173",
+]);
+app.use(cors({
+  origin(origin, callback) {
+    callback(null, !origin || allowedOrigins.has(origin));
+  },
+  credentials: true,
+}));
 app.use(express.json({ limit: "1mb" }));
 if (env.NODE_ENV !== "test") app.use(morgan("dev"));
 

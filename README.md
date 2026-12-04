@@ -8,6 +8,10 @@
 4. En otra terminal: `cd frontend`, `npm install` y `npm run dev`.
 5. Abrí la URL que indique Vite (por defecto `http://localhost:5173`). Vite reenvía `/api` al servidor en `http://localhost:4000`.
 
+## Despliegue
+
+En Render, configurá `CLIENT_URL=https://distribuidora31.vercel.app`. El backend también permite `http://localhost:5173` para desarrollo local. En Vercel, el frontend usa `https://distribuidora-3qas.onrender.com/api` como API.
+
 ## Probar Mercado Pago Checkout Pro
 
 1. Creá una aplicación en Mercado Pago Developers y copiá el Access Token de **Credenciales → Prueba** al `.env` del servidor como `MP_ACCESS_TOKEN=APP_USR-...`. Checkout Pro usa `init_point` también para pagos de prueba; no hay una URL de sandbox separada.
