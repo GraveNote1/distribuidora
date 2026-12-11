@@ -44,6 +44,8 @@ El script crea la cuenta o promueve la cuenta existente con ese email, y estable
 
 Los precios se excluyen para visitantes y se devuelven al iniciar sesión. Para que el catálogo tenga productos, cargá documentos activos en `categories`, `products` y `variants`; las variantes necesitan SKU, etiqueta, precio y referencia a un producto. Las claves de `price` siguen protegidas por defecto en Mongoose.
 
+Si importaste un CSV directamente en la colección `products` y quedaron ahí campos como `category` (texto), `sku`, `label` o `price`, el catálogo no los puede usar con el esquema actual. Desde `backend/distribuidora-server/server`, ejecutá `npm run catalog:normalize-imported` para revisar los documentos que se convertirían. Si el resumen coincide con lo esperado, ejecutá `npm run catalog:normalize-imported -- --apply`; el comando asocia las categorías y guarda cada presentación en `variants`. Las categorías `Aguas` y `Aperitivos` se asocian con `Agua` y `Alcohol` si esas categorías existen y están activas. El stock conservado será el que tuviera el documento importado.
+
 ## Páginas del frontend
 
 - `/`: inicio.
