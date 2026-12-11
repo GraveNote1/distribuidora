@@ -3,7 +3,7 @@ import { ArrowRight, LoaderCircle, Plus, Search } from 'lucide-react'
 import { catalogApi } from '../api/catalog.js'
 import { readCart, writeCart } from '../cart.js'
 
-const looks = { cerveza: ['sand', '🍺'], gaseosa: ['rose', '🥤'], agua: ['mint', '💧'], vino: ['olive', '🍾'] }
+const looks = { cervezas: ['sand', '🍺'], gaseosas: ['rose', '🥤'], agua: ['mint', '💧'], alcohol: ['olive', '🍾'], energizantes: ['rose', '⚡'], jugos: ['mint', '🧃'] }
 const money = (value) => new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', maximumFractionDigits: 0 }).format(value || 0)
 
 export default function Catalogo() {
