@@ -11,3 +11,4 @@ import './checkout-layout.css'
 createRoot(document.getElementById('root')).render(
   <React.StrictMode><App /></React.StrictMode>,
 )
+import './catalog.css'

@@ -1,3 +1,4 @@
+import { packSizeOf, packTypeOf } from "../utils/packs.js";
 import { Category } from "../models/Category.js";
 import { Product } from "../models/Product.js";
 import { Variant } from "../models/Variant.js";
@@ -40,7 +41,7 @@ export async function listProducts({ category, search, page = 1, limit = 50, use
     product: { $in: visibleProducts.map((product) => product._id) },
     active: true,
   })
-    .select("sku label stock reservedStock product" + (user ? " +price +priceWholesale" : ""))
+    .select("sku label packSize packType stock reservedStock product" + (user ? " +price +priceWholesale" : ""))
     .sort({ label: 1 })
     .lean();
   const variantsByProduct = new Map();
@@ -53,6 +54,8 @@ export async function listProducts({ category, search, page = 1, limit = 50, use
       sku: variant.sku,
       label: variant.label,
       available,
+      packSize: packSizeOf(variant),
+      packType: packTypeOf(variant),
       ...(user ? {
         price: user.customerType === "wholesale" && variant.priceWholesale != null
           ? variant.priceWholesale

@@ -36,6 +36,8 @@ export const productUpdateSchema = productCreateSchema.partial().refine(nonEmpty
 export const variantCreateSchema = z.object({
   sku: z.string().trim().min(1).max(50),
   label: z.string().trim().min(1).max(120),
+  packSize: z.number().int().min(2).max(200).optional(),
+  packType: z.enum(["Caja", "Pack"]).optional(),
   price: z.number().finite().min(0).max(1_000_000_000),
   priceWholesale: z.number().finite().min(0).max(1_000_000_000).optional(),
   active: z.boolean().optional(),

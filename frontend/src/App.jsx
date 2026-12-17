@@ -1,4 +1,6 @@
 import { Layout } from './components/Layout.jsx'
+import Negocios from './pages/Negocios.jsx'
+import Entregas from './pages/Entregas.jsx'
 import Home from './pages/Home.jsx'
 import Catalogo from './pages/Catalogo.jsx'
 import Carrito from './pages/Carrito.jsx'
@@ -19,6 +21,8 @@ import PerfilPedido from './pages/admin/PerfilPedido.jsx'
 
 const pages = {
   '/': Home,
+  '/para-tu-negocio': Negocios,
+  '/entregas': Entregas,
   '/catalogo': Catalogo,
   '/carrito': Carrito,
   '/checkout': () => <RequiereSesion><Checkout /></RequiereSesion>,

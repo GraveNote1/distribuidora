@@ -1,3 +1,4 @@
+import { salePack, inventoryUnits, packSizeOf } from "../utils/packs.js";
 import mongoose from "mongoose";
 import { Category } from "../models/Category.js";
 import { Order, ORDER_STATUSES } from "../models/Order.js";
@@ -53,7 +54,9 @@ export async function createOrder(user, data) {
         const unitPrice = user.customerType === "wholesale" && variant.priceWholesale != null
           ? variant.priceWholesale
           : variant.price;
-        const lineTotal = cents(unitPrice * line.quantity);
+        const pack = salePack(variant, line.quantity, unitPrice);
+        if (!pack) throw new AppError(`Solo se vende ${product.name} en bultos de ${packSizeOf(variant)} unidades`, 400);
+        const lineTotal = cents(pack.unitPrice * pack.quantity);
         total = cents(total + lineTotal);
 
         const inventoryUpdate = paymentMethod === "online"
@@ -70,9 +73,7 @@ export async function createOrder(user, data) {
           variant: variant._id,
           sku: variant.sku,
           productName: product.name,
-          variantLabel: variant.label,
-          unitPrice,
-          quantity: line.quantity,
+          ...pack,
           lineTotal,
         });
       }
@@ -94,7 +95,7 @@ export async function createOrder(user, data) {
       if (paymentMethod === "on_delivery") {
         await StockMovement.create(orderItems.map((item) => ({
           variant: item.variant,
-          delta: -item.quantity,
+          delta: -inventoryUnits(item),
           type: "sale",
           reason: `Pedido contra entrega ${created._id}`,
           order: created._id,
@@ -128,7 +129,7 @@ export async function createOrder(user, data) {
 }
 
 function publicOrder(order) {
-  return { id: String(order._id), total: order.total, status: order.status, paymentMethod: order.paymentMethod, createdAt: order.createdAt };
+  return { id: String(order._id), items: order.items, total: order.total, status: order.status, paymentMethod: order.paymentMethod, createdAt: order.createdAt };
 }
 
 async function releaseReservation(orderId, nextStatus, note) {
@@ -138,8 +139,8 @@ async function releaseReservation(orderId, nextStatus, note) {
       const order = await Order.findOne({ _id: orderId, status: ORDER_STATUSES.PENDING_PAYMENT }).session(session);
       if (!order) return;
       for (const item of order.items) {
-        const released = await Variant.updateOne({ _id: item.variant, reservedStock: { $gte: item.quantity } }, {
-          $inc: { reservedStock: -item.quantity },
+        const released = await Variant.updateOne({ _id: item.variant, reservedStock: { $gte: inventoryUnits(item) } }, {
+          $inc: { reservedStock: -inventoryUnits(item) },
         }, { session });
         if (released.modifiedCount !== 1) throw new AppError("No se pudo liberar una reserva de stock", 409);
       }
@@ -163,8 +164,8 @@ export async function cancelPendingOrder(orderId, customerId = null) {
       const order = await Order.findOne(filter).session(session);
       if (!order) return;
       for (const item of order.items) {
-        const released = await Variant.updateOne({ _id: item.variant, reservedStock: { $gte: item.quantity } }, {
-          $inc: { reservedStock: -item.quantity },
+        const released = await Variant.updateOne({ _id: item.variant, reservedStock: { $gte: inventoryUnits(item) } }, {
+          $inc: { reservedStock: -inventoryUnits(item) },
         }, { session });
         if (released.modifiedCount !== 1) throw new AppError("No se pudo liberar una reserva de stock", 409);
       }
@@ -271,17 +272,17 @@ async function processVerifiedPayment(payment) {
         if (order.status === ORDER_STATUSES.PENDING_PAYMENT) {
           let canSettle = true;
           for (const item of order.items) {
-            const variant = await Variant.findOne({ _id: item.variant, stock: { $gte: item.quantity }, reservedStock: { $gte: item.quantity } }).session(session);
+            const variant = await Variant.findOne({ _id: item.variant, stock: { $gte: inventoryUnits(item) }, reservedStock: { $gte: inventoryUnits(item) } }).session(session);
             if (!variant) { canSettle = false; break; }
           }
           if (canSettle) {
             for (const item of order.items) {
-              const settled = await Variant.updateOne({ _id: item.variant, stock: { $gte: item.quantity }, reservedStock: { $gte: item.quantity } }, {
-                $inc: { stock: -item.quantity, reservedStock: -item.quantity },
+              const settled = await Variant.updateOne({ _id: item.variant, stock: { $gte: inventoryUnits(item) }, reservedStock: { $gte: inventoryUnits(item) } }, {
+                $inc: { stock: -inventoryUnits(item), reservedStock: -inventoryUnits(item) },
               }, { session });
               if (settled.modifiedCount !== 1) throw new AppError("No se pudo confirmar el stock reservado", 409);
               await StockMovement.create([{
-                variant: item.variant, delta: -item.quantity, type: "sale",
+                variant: item.variant, delta: -inventoryUnits(item), type: "sale",
                 reason: `Pedido ${order._id} pagado`, order: order._id, createdBy: order.customer,
               }], { session });
             }

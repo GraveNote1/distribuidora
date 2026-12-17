@@ -27,6 +27,7 @@ const orderItemSchema = new mongoose.Schema({
   productName: { type: String, required: true, trim: true },
   variantLabel: { type: String, required: true, trim: true },
   unitPrice: { type: Number, required: true, min: 0 },
+  inventoryQuantity: { type: Number, min: 1, validate: Number.isInteger },
   quantity: { type: Number, required: true, min: 1, validate: Number.isInteger },
   lineTotal: { type: Number, required: true, min: 0 },
 }, { _id: false });

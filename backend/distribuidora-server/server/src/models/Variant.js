@@ -18,7 +18,9 @@ const variantSchema = new mongoose.Schema(
       index: true,
     },
     sku: { type: String, required: true, unique: true, trim: true, uppercase: true },
-    label: { type: String, required: true, trim: true }, // "Caja x12 · 500ml"
+    label: { type: String, required: true, trim: true }, // "Botella 500ml"
+    packSize: { type: Number, min: 2, max: 200, validate: Number.isInteger },
+    packType: { type: String, enum: ["Caja", "Pack"] },
     price: { type: Number, required: true, min: 0, select: false },
     priceWholesale: { type: Number, min: 0, select: false },
     stock: { type: Number, required: true, min: 0, default: 0 },

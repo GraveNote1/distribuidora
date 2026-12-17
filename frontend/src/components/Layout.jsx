@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowRight, ShoppingBag, Menu, X, Instagram } from 'lucide-react'
+import { ArrowRight, ShoppingBag, Menu, X } from 'lucide-react'
 import { readCart, writeCart } from '../cart.js'
 
 function Brand() {
@@ -25,14 +25,14 @@ export function Layout({ children }) {
       .catch(() => setIsAdmin(false))
   }, [signedIn])
   return <div className="site-shell">
-    <div className="announcement"><span>ENTREGAS EN EL DÍA</span><i /> Pedidos antes de las 12 h en Córdoba capital <a href="/#entregas">Conocé más <ArrowRight size={13} /></a></div>
+    <div className="announcement"><span>ENTREGAS EN EL DÍA</span><i /> Pedidos antes de las 12 h en Córdoba capital <a href="/entregas">Conocé más <ArrowRight size={13} /></a></div>
     <header className="header">
       <button className="mobile-menu icon-button" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</button>
       <Brand />
-      <nav id="site-navigation" className={menuOpen ? 'main-nav open' : 'main-nav'}><a href="/catalogo">Catálogo</a><a href="/#ventajas">Para tu negocio</a><a href="/#entregas">Entregas</a>{signedIn && <><a href="/mis-pedidos">Mis pedidos</a><a href="/mi-cuenta">Mi perfil</a></>}{isAdmin && <a className="admin-nav-link" href="/admin">Administración</a>}</nav>
-      <div className="header-actions">{signedIn ? <button className="account-link account-button" onClick={() => { localStorage.removeItem('token'); writeCart([]); window.location.assign('/') }}>Salir <ArrowRight size={14} /></button> : <><a className="register-link" href="/registro">Registrate</a><a className="account-link" href="/ingresar">Ingresar <ArrowRight size={14} /></a></>}<a className="cart-button" href="/carrito" aria-label={`Mi pedido, ${count} ${count === 1 ? 'producto' : 'productos'}`}><ShoppingBag size={17} /><span>Mi pedido</span><b>{count}</b></a></div>
+      <nav id="site-navigation" className={menuOpen ? 'main-nav open' : 'main-nav'}><a href="/catalogo">Catálogo</a><a href="/para-tu-negocio" aria-current={window.location.pathname === '/para-tu-negocio' ? 'page' : undefined}>Para tu negocio</a><a href="/entregas" aria-current={window.location.pathname === '/entregas' ? 'page' : undefined}>Entregas</a>{signedIn && <><a href="/mis-pedidos">Mis pedidos</a><a href="/mi-cuenta">Mi perfil</a></>}{isAdmin && <a className="admin-nav-link" href="/admin">Administración</a>}{!signedIn && <a className="mobile-register" href="/registro">Registrate</a>}</nav>
+      <div className="header-actions">{signedIn ? <button className="account-link account-button" onClick={() => { localStorage.removeItem('token'); writeCart([]); window.location.assign('/') }}>Salir <ArrowRight size={14} /></button> : <><a className="register-link" href="/registro">Registrate</a><a className="account-link" href="/ingresar">Ingresar <ArrowRight size={14} /></a></>}<a className="cart-button" href="/carrito" aria-label={`Mi pedido, ${count} ${count === 1 ? 'bulto' : 'bultos'}`}><ShoppingBag size={17} /><span>Mi pedido</span><b>{count}</b></a></div>
     </header>
     {children}
-    <footer className="footer"><Brand /><span className="footer-copy">Abasteciendo negocios y encontrándonos en el camino. Córdoba, Argentina.</span><div className="footer-links"><a href="/catalogo">Catálogo</a><a href="/#entregas">Contacto</a><a href="https://instagram.com" aria-label="Instagram"><Instagram size={16} /></a></div><span className="copyright">© 2026 NORTE</span></footer>
+    <footer className="footer"><Brand /><span className="footer-copy">Abasteciendo negocios y encontrándonos en el camino. Córdoba, Argentina.</span><div className="footer-links"><a href="/catalogo">Catálogo</a><a href="/para-tu-negocio">Para tu negocio</a><a href="/entregas">Entregas</a><a href="/entregas#consulta">Contacto</a></div><span className="copyright">© 2026 NORTE</span></footer>
   </div>
 }

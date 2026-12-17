@@ -12,9 +12,10 @@ async function request(path, { token, signal } = {}) {
 
 export const catalogApi = {
   categories: (options) => request('/categories', options),
-  products: ({ category, search, token, signal } = {}) => {
+  products: ({ category, search, page, token, signal } = {}) => {
     const params = new URLSearchParams()
     if (category) params.set('category', category)
+    if (page > 1) params.set('page', page)
     if (search) params.set('search', search)
     const query = params.size ? `?${params}` : ''
     return request(`/products${query}`, { token, signal })
